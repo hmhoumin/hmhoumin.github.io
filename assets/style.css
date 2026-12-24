@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Min Hou's Academic Homepage
+   Inspired by the clean `acad-homepage` / Minimal Mistakes aesthetic
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #494e52;
+  --text-muted: #7a8288;
+  --heading: #3b4044;
+  --link: #224b8d;
+  --link-hover: #163363;
+  --border: #f2f3f3;
+  --border-strong: #e4e6e8;
+  --badge-bg: #ededeb;
+  --badge-text: #e65555;
+  --font-main: "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: #ffffff;
+  background: #000000;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+u {
+  text-decoration: none;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 1px;
+}
+
+/* ==================== Top Sticky Masthead ==================== */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.masthead__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25em;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25em 1.65em;
+  width: 100%;
+}
+
+.site-nav__title {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--text-muted);
+  margin-right: 1.2em;
+  white-space: nowrap;
+}
+
+.site-nav__title:hover {
+  color: #5c6266;
+  text-decoration: none;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2em 1.5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__links a {
+  color: var(--text-muted);
+  font-size: 0.96em;
+  padding: 0.35em 0;
+  position: relative;
+}
+
+.site-nav__links a:hover {
+  color: #5c6266;
+  text-decoration: none;
+}
+
+.site-nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--text-muted);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.site-nav__links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==================== Main Two-Column Layout ==================== */
+.main-container {
+  max-width: 1280px;
+  margin: 1.4em auto 0;
+  padding: 0 1.25em;
+  display: flex;
+  align-items: flex-start;
+  gap: 3.6em;
+}
+
+/* ==================== Left Sticky Sidebar ==================== */
+.sidebar {
+  width: 210px;
+  flex: 0 0 210px;
+  position: sticky;
+  top: 5.2em;
+}
+
+.profile-avatar {
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+}
+
+.author__name {
+  margin: 0.8em 0 0.2em;
+  font-size: 1.38em;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.author__bio {
+  margin: 0 0 0.9em;
+  font-size: 0.92em;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.author__motto {
+  margin: 0 0 0.95em;
+  font-size: 0.9em;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.author__urls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.author__urls li {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: 0.45em;
+  color: var(--text);
+}
+
+.author__urls a {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.author__urls a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: currentColor;
+  color: #3f4448;
+}
+
+/* ==================== Right Content Column ==================== */
+.page-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 1em;
+}
+
+.page-content section {
+  margin-bottom: 1.9em;
+}
+
+.page-content h1 {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--heading);
+  margin: 0.2em 0 0.75em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-content h3 {
+  font-size: 1.03em;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 1.25em 0 0.55em;
+}
+
+.page-content p {
+  margin: 0 0 0.85em;
+  text-align: left;
+}
+
+.page-content ul {
+  margin: 0.35em 0 0.9em;
+  padding-left: 1.35em;
+}
+
+.page-content li {
+  margin-bottom: 0.52em;
+}
+
+/* ==================== News Lines ==================== */
+.news-list p {
+  margin: 0 0 0.52em;
+}
+
+.news-date {
+  font-style: italic;
+  color: var(--text);
+}
+
+/* ==================== Venue Badges (exact acad red-on-gray pill) ==================== */
+.venue-badge {
+  display: inline-block;
+  font-family: var(--font-main);
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.125);
+  padding: 0.08em 0.45em;
+  margin-right: 0.35em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.oral-tag {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: #b45309;
+  margin-left: 0.25em;
+}
+
+.award-note {
+  color: var(--link);
+  font-style: italic;
+  margin-left: 0.2em;
+}
+
+.pub-note {
+  font-size: 0.94em;
+  color: var(--text-muted);
+  margin-bottom: 0.8em;
+}
+
+.pub-links a {
+  font-weight: 500;
+  margin-left: 0.2em;
+}
+
+/* ==================== Highlighted Paper Cards (acad .paper-box) ==================== */
+.paper-box {
+  display: flex;
+  align-items: center;
+  gap: 1.35em;
+  padding: 0.9em 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.paper-box:last-of-type {
+  margin-bottom: 1.2em;
+}
+
+.paper-box-image {
+  position: relative;
+  flex: 0 0 275px;
+  width: 275px;
+}
+
+.paper-box-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 6px rgba(15, 37, 68, 0.08);
+  background: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.paper-box-image a:hover img {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 37, 68, 0.14);
+}
+
+.paper-box-badge {
+  display: inline-block;
+  background-color: #00369f;
+  color: #ffffff;
+  font-size: 0.74em;
+  font-weight: 700;
+  padding: 0.12em 0.52em;
+  border-radius: 3px;
+  margin-bottom: 0.35em;
+  letter-spacing: 0.2px;
+}
+
+.paper-box-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.paper-box-title {
+  margin: 0 0 0.3em;
+  font-size: 1.02em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.paper-box-authors {
+  margin: 0 0 0.32em;
+  font-size: 0.92em;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.paper-box-desc {
+  margin: 0 0 0.4em;
+  font-size: 0.9em;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.paper-box-links {
+  font-size: 0.9em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.paper-box-links a {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .paper-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paper-box-image {
+    width: 100%;
+    max-width: 340px;
+    flex: none;
+  }
+}
+
+/* ==================== Experience & Honors ==================== */
+.exp-meta {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.93em;
+}
+
+.honor-date {
+  font-style: italic;
+  margin-right: 0.35em;
+}
+
+/* ==================== Footer ==================== */
+.footer-site {
+  max-width: 1280px;
+  margin: 4.5em auto 2.2em;
+  padding: 0 1.25em;
+  text-align: center;
+}
+
+.footer-site hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 1.4em;
+}
+
+.footer-copyright {
+  font-size: 0.88em;
+  color: var(--text-muted);
+}
+
+/* ==================== Responsive Mobile Layout ==================== */
+@media (max-width: 925px) {
+  .main-container {
+    flex-direction: column;
+    gap: 1.6em;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile-avatar {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+  }
+
+  .author__name {
+    margin-top: 0;
+    font-size: 1.25em;
+  }
+
+  .author__urls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 1.1em;
+  }
+
+  .author__urls li {
+    margin-bottom: 0;
+  }
+
+  .masthead__inner {
+    height: auto;
+    padding: 0.65em 1em;
+  }
+}
